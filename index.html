@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Agudeza...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="main-body" class="bg-pastel-mystery">
+
+    <div id="floating-emojis"></div>
+
+    <div class="glass-container">
+        
+        <section id="screen-1" class="screen active">
+            <div class="glass-card">
+                <h1>🧠 Test de Agudeza Mental</h1>
+                <p>Solo el 1% de las personas puede resolver este acertijo visual. ¿Están listos?</p>
+                <button class="btn-pastel" onclick="app.nextScreen(1, 2)">Iniciar Test 🚀</button>
+            </div>
+        </section>
+
+        <section id="screen-2" class="screen hidden">
+            <div class="glass-card">
+                <h1>¡MENTIRAAAAA! <span class="moving-emoji">😂</span></h1>
+                <p>No hay ningún test. Si están leyendo esto no es porque sean mis amigos...</p>
+                <button class="btn-pastel" onclick="app.nextScreen(2, 3)">Siguiente 👀</button>
+            </div>
+        </section>
+
+        <section id="screen-3" class="screen hidden">
+            <div class="glass-card">
+                <h2>Al contrario, ¡me caen mal xd! 🙄</h2>
+                <button class="btn-pastel" onclick="app.nextScreen(3, 4)">Ay... 💔</button>
+            </div>
+        </section>
+
+        <section id="screen-4" class="screen hidden">
+            <div class="glass-card">
+                <h1>Mentira xd 🫶</h1>
+                <p>Si están aquí es porque son súper importantes para mí y son parte de mi secreto más grande. 🤫✨</p>
+                <button class="btn-pastel" onclick="app.nextScreen(4, 5)">Aww gracias 🥹</button>
+            </div>
+        </section>
+
+        <section id="screen-5" class="screen hidden">
+            <div class="glass-card">
+                <h2>Ajá... ¿ya sabían que voy a ser TÍA? 👶</h2>
+                <div class="btn-group">
+                    <button class="btn-boy" onclick="app.nextScreen(5, 6)">Obvio, sí 😎</button>
+                    <button class="btn-girl" onclick="app.nextScreen(5, 6)">Nooo, ¡qué emoción! 😱</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-6" class="screen hidden">
+            <div class="glass-card">
+                <p>Sí les había dicho va... o no. Bueno ni modo, ¡ahora lo saben! 😂</p>
+                <button class="btn-pastel" onclick="app.nextScreen(6, 7)">Sigan... 💅</button>
+            </div>
+        </section>
+
+        <section id="screen-7" class="screen hidden">
+            <div class="glass-card">
+                <p>Mi hermana ya me dijo qué género es el bebé y yo quiero compartirles la noticia porque...</p>
+                <button class="btn-pastel" onclick="app.nextScreen(7, 8)">¿Por qué...? 🤔</button>
+            </div>
+        </section>
+
+        <section id="screen-8" class="screen hidden">
+            <div class="glass-card">
+                <h2>¡Porque sí! Y ya dejen de ser tan curiosos. 🤣</h2>
+                <p>Así que vamos a ver qué es...</p>
+                <button class="btn-pastel" onclick="app.nextScreen(8, 9)">¡Dale! 🔥</button>
+            </div>
+        </section>
+
+        <section id="screen-9" class="screen hidden">
+            <div class="glass-card">
+                <h2>Okey, les daré unas pistas de qué es... 👀🔍</h2>
+                <p>Presten mucha atención a la siguiente pantalla.</p>
+                <button class="btn-pastel pulse-btn" onclick="app.nextScreen(9, 10)">¡OK! 🧠</button>
+            </div>
+        </section>
+
+        <section id="screen-10" class="screen hidden">
+            <div class="glass-card" style="max-width: 600px; width: 100%;">
+                <h2>Aquí están las pistas:</h2>
+                <div class="clues-container">
+                    <div class="clue-card-dynamic card-1">
+                        <span class="clue-icon">🤷‍♀️</span>
+                        <p>Por la forma de la panza es obvio qué es... pero el calendario maya dice otra cosa. ¡Nadie se pone de acuerdo!</p>
+                    </div>
+                    <div class="clue-card-dynamic card-2">
+                        <span class="clue-icon">🌪️</span>
+                        <p>Se mueve muchísimo en el eco. ¿Traerá motor de Terreneitor o solo es puro drama?</p>
+                    </div>
+                    <div class="clue-card-dynamic card-3">
+                        <span class="clue-icon">😤</span>
+                        <p>¡Me va a sacar canas verdes cuando crezca y tenga pretendientes!</p>
+                    </div>
+                </div>
+                <button class="btn-pastel" onclick="app.nextScreen(10, 11)" style="margin-top: 20px;">Ya adiviné... 🤔</button>
+            </div>
+        </section>
+
+        <section id="screen-11" class="screen hidden">
+            <div class="glass-card">
+                <h2>Ahora con estas pistas... ¿saben qué es?</h2>
+                <div class="btn-group">
+                    <button class="btn-boy" onclick="app.triggerDrumroll()">🏎️ ¡Un Niño!</button>
+                    <button class="btn-girl" onclick="app.triggerDrumroll()">🎀 ¡Una Niña!</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-12" class="screen hidden">
+            <div class="glass-card drum-card">
+                <h1 class="vibrate-text">🥁 🥁 🥁</h1>
+                <h2 id="drum-text">¡Y EL BEBÉ ES...UN...</h2>
+                <div id="fake-alarm-1" class="hidden">
+                    <h2>¡UN PERRITO! 🐶</h2>
+                    <p>Ah no verdad, me equivoqué de ultrasonido.</p>
+                    <button class="btn-pastel" onclick="app.nextScreen(12, 13)">Ay Dios mío 🤦‍♀️</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-13" class="screen hidden">
+            <div class="glass-card error-card">
+                <h1>🚨 ¡ESPEREN! 🚨</h1>
+                <p>Alguien desconectó el cable del chisme. No me carga la foto. ¿Será un Terreneitor?</p>
+                <button class="btn-error" onclick="app.triggerFinalReveal()">¡YA DIME! 😩</button>
+            </div>
+        </section>
+
+        <section id="screen-14" class="screen hidden">
+            <div class="glass-card pink-glow" id="final-card-container">
+                
+                <h1 id="epic-word-1" class="hidden-word epic-reveal-text vibrate-text">ESSSSSS...</h1>
+                <h1 id="epic-word-3" class="hidden-word final-girl-text-epic">¡...UNA NIÑAAAAAAAAAAA! <span class="moving-emoji">🎀</span></h1>
+                
+                <button id="btn-after-reveal" class="btn-girl pulse-btn hidden-word" style="margin-top: 30px;" onclick="app.nextScreen(14, 15)">Sigue leyendo... 👀</button>
+            </div>
+        </section>
+
+        <section id="screen-15" class="screen hidden">
+            <div class="glass-card">
+                <h2>¡Pero esperen, falta algooo! 🤔</h2>
+                <button class="btn-pastel" onclick="app.nextScreen(15, 16)">¿Qué pasó? 😱</button>
+            </div>
+        </section>
+
+        <section id="screen-16" class="screen hidden">
+            <div class="glass-card" style="max-width: 600px;">
+                <h2>¿Cómo creen que será la bebé?</h2>
+                <div class="image-options-container">
+                    <div class="image-option" onclick="app.nextScreen(16, 17)">
+                        <img src="niña_linda.jpg" alt="Bebé linda">
+                        <p>Super linda y un angelito (BLANCA) 👼</p>
+                    </div>
+                    <div class="image-option" onclick="app.nextScreen(16, 17)">
+                        <img src="bebe_negriss.avif" alt="Bebé criticona">
+                        <p>Igualita a la tía, dulce y NEGRAAAAAAA 🤱🏿👱🏿‍♀️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-17" class="screen hidden">
+            <div class="glass-card">
+                <h2>Bueno, eso era todo.</h2>
+                <h1>Bai 👋</h1>
+                <button class="btn-pastel" onclick="app.nextScreen(17, 18)">Bye... 🙄</button>
+            </div>
+        </section>
+
+        <section id="screen-18" class="screen hidden">
+            <div class="glass-card pink-glow" style="border: 6px dashed #ff4d6d;">
+                <h1 class="final-girl-text-epic" style="font-size: clamp(3rem, 10vw, 4.5rem);">¡QUE VA A SER NIÑAAAA Y YA, SOLO ESO! 🎀🎉</h1>
+                <p class="instruction-text" style="font-size: 1.2rem; margin-top: 40px;">Ahora sí, toca el moñito para dejar tu opinión 👇</p>
+                <div class="floating-bow-clean" onclick="app.openModal()">🎀</div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="opinion-modal" class="modal-overlay hidden">
+        <div class="glass-card modal-content">
+            <button class="close-btn" onclick="app.closeModal()">❌</button>
+            <h2>¡Dejen su opinión para la Tía! 💕</h2>
+            <form id="comment-form" onsubmit="app.submitPHP(event)">
+                <input type="text" id="nombre" placeholder="¿Cómo se llaman?" required class="glass-input">
+                
+                <p style="text-align: left; font-size: 0.9rem; margin-bottom: 5px;">¿Qué pensaron que era?</p>
+                <select id="que-pensaste" class="glass-input" required>
+                    <option value="" disabled selected>Elijan una opción...</option>
+                    <option value="Pensé que era Niña">¡Obvio sabíamos que era Niña! 🎀</option>
+                    <option value="Pensé que era Niño">¡Jurábamos que era Niño! 🏎️</option>
+                    <option value="No tenía idea">No teníamos ni idea 🤡</option>
+                </select>
+
+                <textarea id="mensaje" placeholder="Un mensajito para la bebé o para mí..." required class="glass-input"></textarea>
+                <button type="submit" class="btn-girl">Enviar Mensaje 💌</button>
+            </form>
+            <p id="php-response" class="hidden" style="margin-top: 10px; color: #d63384; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <audio id="drum-sound" src="https://cdn.freesound.org/previews/128/128965_2391694-lq.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
